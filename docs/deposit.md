@@ -2,7 +2,7 @@
 
 ### 1. Process and assumptions (DU-path analysis)
 
-<!-- expand these into sentences -->
+
 - Variable analysed: `interestPercentage`; built CFG from lines 33–73 (decisions at 37, 39, 41, 47, 54, 55, 61; V(G) = 8)
 - 8 definitions (42, 44, 48, 50, 56, 58, 62, 64), one c-use at line 70 (`interest = amount * interestPercentage`)
 - No redefinition between any def and line 70 → all 8 DU-paths def-clear and feasible
