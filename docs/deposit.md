@@ -2,14 +2,9 @@
 
 ### 1. Process and assumptions (DU-path analysis)
 
+To approach the `interestPercentage` variable, I analyzed the function it was called within, `calculateDepositInterest`. I started by checking where the variable was defined and where it was used. From there I built a control flow graph to map everything out from lines 33–73. I marked decisions at nodes 37, 39, 41, 47, 54, 55 and 61, which led to V(G) being 8. The variable was defined at nodes 42, 44, 48, 50, 56, 58, 62 and 64, with one c-use at node 70. There is no other definition between any definition node and node 70, so every DU-path is def-clear, and all of the paths collapse at node 70. Because there is only one use, All-Defs, All-Uses and All-DU-Paths require the same 8 test cases. I chose one set of test inputs per DU-path to force each branch to execute, and compared the expected values from the specification to the actual values returned.
 
-- Variable analysed: `interestPercentage`; built CFG from lines 33–73 (decisions at 37, 39, 41, 47, 54, 55, 61; V(G) = 8)
-- 8 definitions (42, 44, 48, 50, 56, 58, 62, 64), one c-use at line 70 (`interest = amount * interestPercentage`)
-- No redefinition between any def and line 70 → all 8 DU-paths def-clear and feasible
-- Only one use → All-Defs, All-Uses and All-DU-Paths need the same 8 tests
-- Picked one input set per DU-path that forces the branch to that def; expected values from the spec, not the code
-- Assumptions: spec "fee" = value the method returns; amounts/balances non-negative; spec thresholds are strict (`>`); compared doubles with tolerance 0.001
-- Boundaries (100, 1000, 5000, 500, 10000) not required by DU coverage; checked by inspection, all strict `>` as in spec
+The assumptions I made were that the fee is the value the method returns, amounts and balances are always non-negative, the thresholds are strict (`>`), and doubles are compared with a tolerance of 0.001. The boundary values (100, 1000, 5000, 500 and 10000) are not required for DU coverage, so I checked them by inspecting the code instead; all of them use strict `>` like the specification.
 
 ### 2. DU-path table
 
